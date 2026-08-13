@@ -1,0 +1,2118 @@
+/* ==========================================================================
+   Garazi Luxury Car E-Commerce - Dedicated Detail Page Styling (detail.html)
+   (Bento Gallery, 2-Col Layout, Spec Grid, Sticky Price Card, For Sale By Dealer)
+   ========================================================================== */
+
+.detail-page-body {
+  background: var(--bg-main);
+}
+
+.btn-back-katalog {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(27, 46, 60, 0.1);
+  color: var(--accent-blue);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn-back-katalog:hover {
+  background: var(--accent-blue);
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.detail-main-wrapper {
+  padding-top: 110px;
+  padding-bottom: 60px;
+  min-height: 80vh;
+}
+
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.detail-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail-breadcrumb a:hover {
+  color: var(--accent-blue);
+}
+
+.detail-breadcrumb .separator {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.detail-breadcrumb .active-crumb {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Loading state */
+.detail-loading-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-secondary);
+}
+
+.detail-loading-state .spin-icon {
+  font-size: 2.5rem;
+  display: inline-block;
+  color: var(--accent-blue);
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* 1. Bento Mosaic Photo Gallery Grid (5 Photos) */
+.detail-bento-gallery {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+  height: 440px;
+  min-height: 440px;
+  max-height: 440px;
+  overflow: hidden;
+}
+
+.gallery-main-item {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  height: 440px;
+  min-height: 440px;
+  max-height: 440px;
+  box-shadow: var(--shadow-md);
+  background: #0b0d12;
+}
+
+.gallery-main-img {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-main-item:hover .gallery-main-img {
+  transform: scale(1.03);
+}
+
+.gallery-overlay-actions {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.gallery-pill-btn {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--text-primary);
+  font-size: 0.825rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.gallery-pill-btn:hover {
+  background: #ffffff;
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.gallery-pill-btn.active {
+  color: #ef4444;
+}
+
+.gallery-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 212px 212px;
+  gap: 16px;
+  height: 440px;
+  min-height: 440px;
+  max-height: 440px;
+}
+
+.gallery-sub-item {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  height: 212px;
+  min-height: 212px;
+  max-height: 212px;
+  box-shadow: var(--shadow-sm);
+  background: #0b0d12;
+}
+
+.gallery-sub-img {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-sub-item:hover .gallery-sub-img {
+  transform: scale(1.05);
+}
+
+.gallery-photos-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(11, 13, 18, 0.85);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.775rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dealer Selector Wrapper & Downward Expandable Drawer Panel */
+.dealer-selector-above-title-wrap {
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+
+.dealer-selector-above-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 20px;
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.dealer-comparison-drawer {
+  display: none;
+  margin-top: 14px;
+}
+
+.dealer-comparison-drawer.expanded {
+  display: block !important;
+  animation: slideFadeDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-inner-content {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 16px);
+  padding: 24px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.drawer-header-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light, #f1f5f9);
+}
+
+.drawer-heading-text {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  margin: 0;
+}
+
+.btn-close-drawer {
+  background: #f1f5f9;
+  color: #64748b;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.btn-close-drawer:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.dealer-selector-left-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dealer-selector-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dealer-pills-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dealer-select-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.dealer-select-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.dealer-select-pill.active {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.dealer-select-pill.active i {
+  color: #ffffff !important;
+}
+
+/* 2. Header Info Bar (Title + Price) */
+.detail-title-price-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 24px;
+}
+
+.detail-model-heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.detail-model-sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.detail-model-sub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail-price-box-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.detail-price-box-right .price-title {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.detail-price-box-right .price-val {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--accent-blue);
+  letter-spacing: -0.02em;
+}
+
+/* 3. Quick Specs Horizontal Bar */
+.quick-specs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.quick-specs-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  flex: 1;
+}
+
+.quick-spec-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-spec-card .val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.quick-spec-card .lbl {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.btn-toggle-specs-panel {
+  background: transparent;
+  color: var(--accent-blue);
+  border: none;
+  padding: 4px 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-toggle-specs-panel:hover {
+  color: var(--accent-blue-hover);
+  opacity: 0.85;
+}
+
+/* Downward Expandable Panel for Complete Specs */
+.specs-expandable-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: -24px;
+  margin-bottom: 32px;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin 0.3s ease;
+}
+
+.specs-expandable-panel.expanded {
+  max-height: 800px;
+  opacity: 1;
+}
+
+.specs-panel-content {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.specs-grid-dialog {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.spec-dialog-item {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.full-width-dialog {
+  grid-column: 1 / -1;
+}
+
+.spec-dialog-item .icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--accent-blue-light);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.spec-dialog-item .info span {
+  font-size: 0.725rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  display: block;
+}
+
+.spec-dialog-item .info strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: block;
+  margin-top: 2px;
+}
+
+.spec-dialog-item .info small {
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+  display: block;
+  margin-top: 2px;
+}
+
+.panel-pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.pro-con-box {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+}
+
+.pro-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.con-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.pro-con-box h4 {
+  font-size: 0.875rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pro-con-box ul {
+  padding-left: 20px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Bright Yellow Color Accent for Verified Dealer Badge */
+.badge-verified-gold {
+  color: #eab308 !important;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge-verified-gold i {
+  color: #eab308 !important;
+  font-size: 1.1em;
+}
+
+/* Two Column Layout on Detail Page (Left: Ikhtisar Singkat 70%, Right: Daftar Dealer Penjual 30%) */
+.detail-two-col-layout {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+  margin-bottom: 48px;
+}
+
+/* Clean Quick Overview Strip */
+.quick-overview-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  margin-bottom: 32px;
+  gap: 20px;
+}
+
+.quick-overview-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-overview-item .val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  line-height: 1.25;
+}
+
+.quick-overview-item .lbl {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted, #64748b);
+  margin-top: 4px;
+}
+
+/* Car Condition & Dealer Notes Section (2 Cards 50%:50% Split) */
+.car-condition-section {
+  margin-bottom: 32px;
+}
+
+.condition-cards-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cond-split-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 16px);
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cond-split-card:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.cond-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.cond-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent !important;
+}
+
+.cond-header-icon-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.cond-header-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.cond-card-lbl {
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+}
+
+.cond-card-val {
+  font-size: 0.975rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  margin: 2px 0 0 0;
+  line-height: 1.3;
+}
+
+.cond-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border-light, #f1f5f9);
+  padding-top: 14px;
+}
+
+.cond-bullet-list li {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+  display: flex;
+  align-items: center;
+}
+
+/* About This Car Section */
+.car-about-section {
+  margin-bottom: 32px;
+}
+
+.car-about-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.car-about-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary, #475569);
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Car Details Table Section */
+.car-details-section {
+  margin-top: 8px;
+}
+
+.section-subheading {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.car-details-table {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  margin-bottom: 28px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-light, #f1f5f9);
+}
+
+.detail-row .detail-label {
+  width: 220px;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+}
+
+.detail-row .detail-value {
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+}
+
+/* Dealer Overall Reviews Section */
+.car-reviews-section {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+}
+
+.reviews-summary-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 16px);
+  padding: 24px;
+  margin-bottom: 24px;
+  align-items: center;
+}
+
+.review-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border-light, #e2e8f0);
+  padding-right: 24px;
+  text-align: center;
+}
+
+.big-score {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.score-stars {
+  display: flex;
+  gap: 4px;
+  font-size: 1.1rem;
+  margin: 6px 0;
+}
+
+.score-count {
+  font-size: 0.775rem;
+  color: var(--text-muted, #64748b);
+  font-weight: 500;
+}
+
+.review-bars-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+}
+
+.bar-lbl {
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 4px;
+}
+
+.bar-percent {
+  width: 36px;
+  text-align: right;
+  font-size: 0.775rem;
+}
+
+/* User Review Cards List */
+.reviews-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-user-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 16px);
+  padding: 20px;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.02));
+  transition: border-color 0.2s ease;
+}
+
+.review-user-card:hover {
+  border-color: #cbd5e1;
+}
+
+.review-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.user-avatar-initials {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+.user-avatar-initials.bg-purple {
+  background: #7c3aed;
+}
+
+.user-meta-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.user-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.badge-buyer-verified {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.review-dealer-ref {
+  font-size: 0.775rem;
+  color: var(--text-muted, #64748b);
+  margin-top: 2px;
+}
+
+.review-date-badge {
+  font-size: 0.775rem;
+  color: var(--text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+.review-rating-stars {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stars-gold-list {
+  color: #f59e0b !important;
+  display: inline-flex;
+  gap: 3px;
+  font-size: 0.95rem;
+}
+
+.review-headline-title {
+  font-size: 0.925rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+}
+
+.review-body-text {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #334155);
+  margin-bottom: 14px;
+}
+
+.review-footer-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.helpful-btn {
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.helpful-btn:hover {
+  background: #e2e8f0;
+  color: var(--text-main, #0f172a);
+}
+
+.review-tag-pill {
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+
+/* Right Column Dealers Panel */
+.detail-dealers-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dealers-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+/* Button Perbandingan Detail on Header */
+.btn-compare-dealers {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: var(--accent-blue, #2563eb);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill, 20px);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-compare-dealers:hover {
+  background: var(--accent-blue-hover, #1d4ed8);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.btn-compare-dealers.active {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+}
+
+/* Dealer Comparison Full Table */
+.comparison-table-scroll-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.dealer-comparison-table-custom {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.dealer-comparison-table-custom th {
+  background: #f8fafc;
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  border-bottom: 2px solid var(--border-light, #e2e8f0);
+  white-space: nowrap;
+}
+
+.dealer-comparison-table-custom td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border-light, #f1f5f9);
+  vertical-align: middle;
+}
+
+.dealer-comparison-table-custom tr.best-price-row {
+  background: #ecfdf5;
+}
+
+.td-dealer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.td-dealer-info strong {
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+}
+
+.td-dealer-info small {
+  color: var(--text-muted, #64748b);
+  margin-top: 2px;
+}
+
+.badge-year-tag {
+  background: #f1f5f9;
+  color: var(--text-main, #0f172a);
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.td-condition-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badge-cond {
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+}
+
+.warranty-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+}
+
+.td-price-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dealer-row-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent-blue, #2563eb);
+}
+
+.badge-lowest-pill {
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.725rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.btn-wa-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: var(--radius-md, 8px);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-wa-compact:hover {
+  background: #1eb956;
+}
+
+/* Compact Dealer List Styling */
+.compact-dealer-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.compact-dealer-list-wrapper::-webkit-scrollbar {
+  width: 5px;
+}
+
+.compact-dealer-list-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.compact-dealer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 14px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.compact-dealer-item:hover {
+  border-color: var(--accent-blue, #2563eb);
+  background: #f8fafc;
+  transform: translateX(2px);
+}
+
+.compact-dealer-item.active {
+  background: #eff6ff;
+  border-color: var(--accent-blue, #2563eb);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+}
+
+.compact-dealer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.compact-dealer-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  line-height: 1.25;
+}
+
+.compact-dealer-meta {
+  font-size: 0.775rem;
+  color: var(--text-muted, #64748b);
+  margin-top: 2px;
+}
+
+.compact-dealer-price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent-blue, #2563eb);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+/* Dealer Card Styling */
+.dealer-listing-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 16px);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(0, 0, 0, 0.03));
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+
+.dealer-listing-card:hover {
+  border-color: var(--accent-blue, #2563eb);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+}
+
+.dealer-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dealer-name-label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.dealer-price-display {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-blue, #2563eb);
+  letter-spacing: -0.02em;
+}
+
+.dealer-card-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dealer-rating-badge {
+  background: #fef9c3;
+  color: #854d0e;
+  font-size: 0.775rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dealer-unit-specs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.825rem;
+  color: var(--text-muted, #64748b);
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.btn-whatsapp-dealer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: var(--radius-md, 10px);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin-top: 12px;
+}
+
+.btn-whatsapp-dealer:hover {
+  background: #1eb956;
+  transform: translateY(-1px);
+}
+
+.detail-right-col {
+  position: sticky;
+  top: 100px;
+  z-index: 10;
+}
+
+/* Contact Inquiry Agent Panel (Below Dealer List) */
+.dealer-inquiry-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(0, 0, 0, 0.03));
+  position: sticky;
+  top: 100px;
+  z-index: 10;
+}
+
+.inquiry-agent-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-light, #f1f5f9);
+}
+
+.agent-avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--text-muted, #64748b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.agent-profile-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.agent-name {
+  font-size: 1.025rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+  margin-bottom: 2px;
+}
+
+.agent-subtitle {
+  font-size: 0.775rem;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 4px;
+}
+
+.agent-call-link {
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: var(--accent-blue, #1B2E3C);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: opacity 0.2s ease;
+}
+
+.agent-call-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.inquiry-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group-sm {
+  width: 100%;
+}
+
+.inquiry-input-field,
+.inquiry-textarea-field {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--text-main, #0f172a);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #ffffff;
+}
+
+.inquiry-input-field:focus,
+.inquiry-textarea-field:focus {
+  border-color: var(--accent-blue, #1B2E3C);
+  box-shadow: 0 0 0 3px rgba(27, 46, 60, 0.12);
+}
+
+.phone-input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.phone-input-group:focus-within {
+  border-color: var(--accent-blue, #1B2E3C);
+  box-shadow: 0 0 0 3px rgba(27, 46, 60, 0.12);
+}
+
+.country-code-pill {
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-right: 1px solid var(--border-light, #e2e8f0);
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+  white-space: nowrap;
+}
+
+.phone-input-group .phone-field {
+  border: none;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+.btn-send-inquiry {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent-blue, #1B2E3C);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-send-inquiry:hover {
+  background: var(--accent-blue-hover, #12212c);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(27, 46, 60, 0.25);
+}
+
+.inquiry-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.inquiry-checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.inquiry-checkbox-item input[type="checkbox"] {
+  accent-color: var(--accent-blue, #1B2E3C);
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.inquiry-checkbox-item a {
+  color: var(--text-main, #0f172a);
+  text-decoration: underline;
+}
+
+/* Sidebar Sticky Column & Cards */
+.sticky-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 96px;
+}
+
+/* Card 1: Specs Sidebar Card */
+.specs-sidebar-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-card-header i {
+  font-size: 1.25rem;
+}
+
+.sidebar-card-header h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.sidebar-specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar-spec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.spec-icon-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.spec-info-sm {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-info-sm .lbl {
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 1px;
+}
+
+.spec-info-sm strong {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.spec-info-sm small {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.dealer-contact-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.dealer-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dealer-avatar-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-blue-light);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.dealer-meta h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.dealer-meta p {
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+}
+
+.btn-call-dealer-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: var(--transition);
+  margin-bottom: 20px;
+}
+
+.btn-call-dealer-wa:hover {
+  background: #1eb956;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+}
+
+.sidebar-form-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.sidebar-inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.sidebar-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.sidebar-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.btn-sidebar-submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-sidebar-submit:hover {
+  background: var(--accent-blue-hover);
+}
+
+/* Multi-Tab Navigation Pill Bar */
+.detail-tabs-bar {
+  display: flex;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.detail-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-tab-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.detail-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.detail-tab-btn.active {
+  color: var(--accent-blue);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-weight: 800;
+}
+
+.detail-tab-btn i {
+  font-size: 1rem;
+}
+
+/* Detail Tabs & Tab Panes Overrides for 2-Col Layout */
+.detail-main-col .detail-tabs-bar {
+  position: static;
+  margin-bottom: 24px;
+}
+
+.detail-main-col .detail-tab-panes-wrapper {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 32px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+  .detail-bento-gallery {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .gallery-main-item {
+    height: 280px;
+  }
+  .gallery-sub-grid {
+    height: 220px;
+  }
+  .quick-specs-bar,
+  .quick-specs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .detail-two-col-layout {
+    grid-template-columns: 1fr;
+  }
+  .sticky-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .quick-specs-bar,
+  .quick-specs-grid,
+  .quick-overview-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .detail-title-price-bar {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .detail-price-box-right {
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   For Sale By Dealer Section (JamesEdition Classic Luxury Style)
+   ========================================================================== */
+.for-sale-by-section {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.for-sale-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 12px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.for-sale-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.for-sale-dealer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.for-sale-dealer-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+}
+
+.for-sale-listings-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.for-sale-listings-link:hover {
+  color: var(--accent-blue, #1B2E3C);
+}
+
+.for-sale-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 2px;
+}
+
+.for-sale-value {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+  line-height: 1.4;
+}
+
+.for-sale-phone-link {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-blue, #1B2E3C);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.for-sale-phone-link:hover {
+  color: var(--accent-blue-hover, #12212c);
+}
+
+.for-sale-footer-row {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-light, #e2e8f0);
+}
+
+.btn-report-listing {
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.btn-report-listing:hover {
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   Fitur Mobil Section (Horizontal Scroll 9:16 Image Cards)
+   ========================================================================== */
+.car-features-section {
+  margin-top: 8px;
+  margin-bottom: 36px;
+}
+
+.features-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.features-section-header .section-subheading {
+  margin-bottom: 0;
+}
+
+.features-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.features-hint i {
+  color: var(--accent-blue, #1B2E3C);
+  font-size: 1rem;
+}
+
+.features-scroll-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 2px 14px 2px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-blue-tint, #cddbe5) transparent;
+}
+
+.features-scroll-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.features-scroll-row::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.features-scroll-row::-webkit-scrollbar-thumb {
+  background: var(--accent-blue-tint, #cddbe5);
+  border-radius: 4px;
+}
+
+.feature-card-vertical {
+  flex: 0 0 auto;
+  aspect-ratio: 9 / 16;
+  width: 170px;
+  max-width: 70vw;
+  border-radius: var(--radius-md, 16px);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-md, 0 12px 32px rgba(0, 0, 0, 0.08));
+  background: var(--bg-dark, #0b0d12);
+  scroll-snap-align: start;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.feature-card-vertical:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow, 0 10px 28px rgba(27, 46, 60, 0.3));
+}
+
+.feature-card-media {
+  position: absolute;
+  inset: 0;
+}
+
+.feature-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.feature-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 13, 18, 0) 40%, rgba(11, 13, 18, 0.92) 100%);
+}
+
+.feature-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  color: var(--accent-blue, #1B2E3C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-sm, 0 4px 12px rgba(0, 0, 0, 0.03));
+}
+
+.feature-card-overlay {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px;
+}
+
+.feature-card-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+@media (max-width: 576px) {
+  .feature-card-vertical {
+    width: 150px;
+  }
+  .features-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

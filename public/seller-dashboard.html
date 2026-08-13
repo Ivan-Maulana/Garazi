@@ -1,0 +1,852 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Penjual | Garazi</title>
+  <meta name="description"
+    content="Dashboard penjual Garazi: kelola unit mobil, pantau permintaan pembeli, tambah listing, dan lihat statistik penjualan dealer Anda.">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="seller-dashboard-body">
+
+  <!-- Header / Navigation Bar -->
+  <header class="navbar-header scrolled" id="navbar">
+    <div class="container navbar-container">
+      <div class="nav-left-group">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Buka Menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <a href="/" class="logo">
+          <img src="assets/Logo/Text hitam.png" alt="Garazi Logo" class="logo-img">
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/" class="icon-btn" aria-label="Lihat Situs">
+          <i class="bi bi-globe2"></i>
+        </a>
+        <a href="search.html" class="icon-btn" aria-label="Pencarian">
+          <i class="bi bi-search"></i>
+        </a>
+        <span class="seller-nav-chip"><i class="bi bi-shop-window"></i> Mode Penjual</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Seller Dashboard Shell -->
+  <div class="seller-shell">
+
+    <!-- Left Sidebar Panel -->
+    <aside class="seller-sidebar" id="sellerSidebar">
+      <div class="seller-sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- Dealer Profile Card -->
+      <div class="seller-profile-card">
+        <div class="seller-avatar">
+          <i class="bi bi-shop"></i>
+        </div>
+        <div class="seller-profile-info">
+          <strong class="seller-store-name" id="sellerStoreName">Kcunk Motor</strong>
+          <span class="seller-store-badge"><i class="bi bi-patch-check-fill"></i> Dealer Terverifikasi</span>
+          <span class="seller-store-loc" id="sellerStoreLoc"><i class="bi bi-geo-alt"></i> Kediri, Jawa Timur</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu Navigation -->
+      <nav class="seller-menu" id="sellerMenu">
+        <span class="seller-menu-label">Menu Utama</span>
+        <button type="button" class="seller-menu-item active" data-section="dashboard">
+          <i class="bi bi-speedometer2"></i> Ringkasan
+        </button>
+        <button type="button" class="seller-menu-item" data-section="inventory">
+          <i class="bi bi-car-front-fill"></i> Unit Saya
+          <span class="seller-menu-badge" id="menuUnitBadge">3</span>
+        </button>
+        <button type="button" class="seller-menu-item" data-section="add">
+          <i class="bi bi-plus-circle"></i> Tambah Unit
+        </button>
+        <button type="button" class="seller-menu-item" data-section="leads">
+          <i class="bi bi-chat-dots"></i> Permintaan Masuk
+          <span class="seller-menu-badge hot" id="menuLeadBadge">2</span>
+        </button>
+        <button type="button" class="seller-menu-item" data-section="stats">
+          <i class="bi bi-graph-up-arrow"></i> Statistik Penjualan
+        </button>
+        <button type="button" class="seller-menu-item" data-section="traffic">
+          <i class="bi bi-bar-chart-line"></i> Statistik Kunjungan
+        </button>
+
+        <span class="seller-menu-label">Promosi</span>
+        <button type="button" class="seller-menu-item" data-section="promo-cars">
+          <i class="bi bi-megaphone"></i> Iklankan Mobil
+          <span class="seller-menu-badge" id="menuAdBadge" style="display:none">0</span>
+        </button>
+        <button type="button" class="seller-menu-item" data-section="promo-store">
+          <i class="bi bi-bullseye"></i> Iklankan Toko
+        </button>
+        <button type="button" class="seller-menu-item" data-section="ads">
+          <i class="bi bi-graph-up-arrow"></i> Performa Iklan
+        </button>
+
+        <span class="seller-menu-label">Pengaturan</span>
+        <button type="button" class="seller-menu-item" data-section="profile">
+          <i class="bi bi-person-vcard"></i> Profil Toko
+        </button>
+        <button type="button" class="seller-menu-item" data-section="banner">
+          <i class="bi bi-image"></i> Banner Toko
+        </button>
+
+        <span class="seller-menu-label">Lainnya</span>
+        <button type="button" class="seller-menu-item" data-section="help">
+          <i class="bi bi-question-circle"></i> Bantuan & FAQ
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer / Logout -->
+      <div class="seller-sidebar-footer">
+        <a href="/" class="seller-logout-btn">
+          <i class="bi bi-box-arrow-left"></i> Keluar & Kembali ke Situs
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="seller-content">
+
+      <!-- Section: Ringkasan (Dashboard) -->
+      <section class="seller-section active" id="section-dashboard">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Ringkasan Toko</h1>
+            <p class="seller-section-sub">Selamat datang kembali, selamat berjualan di Garazi.</p>
+          </div>
+          <button type="button" class="seller-btn-primary" data-goto="add"><i class="bi bi-plus-lg"></i> Tambah Unit</button>
+        </div>
+
+        <div class="seller-kpi-grid" id="sellerKpiGrid">
+          <!-- Dynamic KPI Cards -->
+        </div>
+
+        <div class="seller-overview-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-inbox"></i> Permintaan Terbaru</h3>
+              <button type="button" class="seller-link-btn" data-goto="leads">Lihat Semua <i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="seller-lead-list" id="recentLeadsList">
+              <!-- Dynamic Recent Leads -->
+            </div>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-car-front-fill"></i> Status Unit Aktif</h3>
+            </div>
+            <div class="seller-status-donut" id="sellerStatusDonut">
+              <!-- Dynamic Donut -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Unit Saya (Inventory) -->
+      <section class="seller-section" id="section-inventory">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Unit Saya</h1>
+            <p class="seller-section-sub">Kelola seluruh mobil yang Anda listing di platform Garazi.</p>
+          </div>
+          <button type="button" class="seller-btn-primary" data-goto="add"><i class="bi bi-plus-lg"></i> Tambah Unit</button>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-inv-toolbar">
+            <div class="seller-inv-filters" id="invFilterChips">
+              <button type="button" class="filter-chip active" data-status="all">Semua (<span data-c-all>0</span>)</button>
+              <button type="button" class="filter-chip" data-status="active">Aktif (<span data-c-active>0</span>)</button>
+              <button type="button" class="filter-chip" data-status="pending">Menunggu Verifikasi (<span data-c-pending>0</span>)</button>
+              <button type="button" class="filter-chip" data-status="sold">Terjual (<span data-c-sold>0</span>)</button>
+            </div>
+          </div>
+          <div class="seller-table-scroll">
+            <table class="seller-table">
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Merek</th>
+                  <th>Tahun</th>
+                  <th>Kilometer</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Dynamic Inventory Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Tambah Unit -->
+      <section class="seller-section" id="section-add">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Tambah Unit Mobil</h1>
+            <p class="seller-section-sub">Lengkapi informasi unit, listing akan langsung tampil di katalog pembeli.</p>
+          </div>
+        </div>
+
+        <div class="seller-card seller-form-card">
+          <form id="addUnitForm" class="seller-form">
+            <div class="seller-form-row">
+              <div class="seller-form-field">
+                <label for="fNama">Nama Model <span>*</span></label>
+                <input type="text" id="fNama" placeholder="cth: Honda HR-V 1.5 SE" required>
+              </div>
+              <div class="seller-form-field">
+                <label for="fMerek">Merek <span>*</span></label>
+                <select id="fMerek" required>
+                  <option value="">Pilih Merek</option>
+                  <option>Toyota</option>
+                  <option>Honda</option>
+                  <option>Mitsubishi</option>
+                  <option>Hyundai</option>
+                  <option>Suzuki</option>
+                  <option>BMW</option>
+                  <option>Mercedes-Benz</option>
+                  <option>Porsche</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="seller-form-row">
+              <div class="seller-form-field">
+                <label for="fTipe">Tipe Bodi <span>*</span></label>
+                <select id="fTipe" required>
+                  <option value="">Pilih Tipe Bodi</option>
+                  <option>SUV</option>
+                  <option>MPV</option>
+                  <option>Sedan</option>
+                  <option>Hatchback</option>
+                  <option>EV</option>
+                </select>
+              </div>
+              <div class="seller-form-field">
+                <label for="fTahun">Tahun <span>*</span></label>
+                <input type="number" id="fTahun" min="1990" max="2026" placeholder="cth: 2022" required>
+              </div>
+            </div>
+
+            <div class="seller-form-row">
+              <div class="seller-form-field">
+                <label for="fKm">Kilometer (KM)</label>
+                <input type="text" id="fKm" placeholder="cth: 22.000 KM | 0 KM (Baru)">
+              </div>
+              <div class="seller-form-field">
+                <label for="fKondisi">Kondisi <span>*</span></label>
+                <select id="fKondisi" required>
+                  <option value="">Pilih Kondisi</option>
+                  <option>Baru 100%</option>
+                  <option>Bekas - Mulus Like New</option>
+                  <option>Bekas - Istimewa</option>
+                  <option>Bekas - Tangan Pertama</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="seller-form-row">
+              <div class="seller-form-field">
+                <label for="fHarga">Harga Jual (Rp) <span>*</span></label>
+                <input type="number" id="fHarga" min="0" placeholder="cth: 295000000" required>
+              </div>
+              <div class="seller-form-field">
+                <label for="fGaransi">Catatan Garansi / Kelengkapan</label>
+                <input type="text" id="fGaransi" placeholder="cth: Bebas Banjir, Pajak Panjang">
+              </div>
+            </div>
+
+            <div class="seller-form-row">
+              <div class="seller-form-field full">
+                <label for="fDeskripsi">Deskripsi Unit</label>
+                <textarea id="fDeskripsi" rows="3" placeholder="Tulis kondisi fisik, kelengkapan dokumen, riwayat servis, dsb."></textarea>
+              </div>
+            </div>
+
+            <div class="seller-form-row">
+              <div class="seller-form-field full">
+                <label>Fitur Mobil</label>
+                <p class="seller-form-hint">Pilih fitur unggulan unit, akan tampil sebagai galeri fitur di halaman detail mobil.</p>
+
+                <div class="seller-feature-picker" id="featurePicker">
+                  <!-- Preset feature pills rendered via JS -->
+                </div>
+
+                <div class="seller-feature-add-row">
+                  <input type="text" id="fFeatureCustom" class="seller-feature-add-input" placeholder="Ketik fitur lain, cth: Sunroof Panoramik">
+                  <button type="button" class="seller-btn-secondary" id="addFeatureBtn">
+                    <i class="bi bi-plus-lg"></i> Tambah Fitur
+                  </button>
+                </div>
+
+                <div class="seller-feature-selected" id="featureSelected">
+                  <span class="seller-feature-selected-empty">Belum ada fitur dipilih.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="seller-form-actions">
+              <button type="submit" class="seller-btn-primary"><i class="bi bi-check-lg"></i> Simpan & Publish</button>
+              <button type="reset" class="seller-btn-ghost">Batal</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section: Iklankan Mobil -->
+      <section class="seller-section" id="section-promo-cars">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Iklankan Mobil</h1>
+            <p class="seller-section-sub">Naikkan visibilitas unit pilihanmu di halaman pencarian & katalog Garazi.</p>
+          </div>
+        </div>
+
+        <div class="seller-promo-grid">
+          <!-- Buat Iklan Unit -->
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-megaphone"></i> Buat Iklan Unit</h3>
+            </div>
+
+            <form id="promoCarForm" class="seller-form">
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="promoCarUnit">Pilih Unit</label>
+                  <select id="promoCarUnit" required></select>
+                </div>
+                <div class="seller-form-field">
+                  <label for="promoCarDuration">Durasi Iklan</label>
+                  <select id="promoCarDuration">
+                    <option value="7">7 Hari</option>
+                    <option value="30" selected>30 Hari</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="seller-package-list" id="carPackages">
+                <!-- Dynamic Package Options -->
+              </div>
+
+              <div class="seller-form-actions">
+                <button type="submit" class="seller-btn-primary">
+                  <i class="bi bi-megaphone-fill"></i> Aktifkan Iklan
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Iklan Aktif -->
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-lightning-charge-fill"></i> Iklan Aktif</h3>
+              <span class="muted" id="activeAdsCount">0 iklan</span>
+            </div>
+            <div class="seller-ad-list" id="activeAdsList">
+              <!-- Dynamic Active Ads -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Iklankan Toko -->
+      <section class="seller-section" id="section-promo-store">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Iklankan Toko</h1>
+            <p class="seller-section-sub">Promosikan toko & merek dealer Anda agar lebih dikenal pembeli.</p>
+          </div>
+        </div>
+
+        <div class="seller-promo-grid">
+          <!-- Pilih Paket Promosi Toko -->
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-bullseye"></i> Paket Promosi Toko</h3>
+            </div>
+
+            <form id="promoStoreForm" class="seller-form">
+              <div class="seller-form-field">
+                <label>Durasi Kontrak</label>
+                <select id="promoStoreDuration">
+                  <option value="1">1 Bulan</option>
+                  <option value="3" selected>3 Bulan</option>
+                  <option value="6">6 Bulan</option>
+                  <option value="12">12 Bulan</option>
+                </select>
+              </div>
+
+              <div class="seller-package-list" id="storePackages">
+                <!-- Dynamic Store Package Options -->
+              </div>
+
+              <div class="seller-form-actions">
+                <button type="submit" class="seller-btn-primary">
+                  <i class="bi bi-rocket-takeoff"></i> Aktifkan Promosi Toko
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Status Promosi Toko -->
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-shop-window"></i> Status Promosi Toko</h3>
+            </div>
+            <div id="storeAdStatus">
+              <!-- Dynamic Store Ad Status -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Performa Iklan (Ad Performance) -->
+      <section class="seller-section" id="section-ads">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Performa Iklan</h1>
+            <p class="seller-section-sub">Ukur dampak & manfaat iklan unit serta promosi toko terhadap tayangan, klik, dan permintaan masuk.</p>
+          </div>
+          <button type="button" class="seller-btn-primary" data-goto="promo-cars"><i class="bi bi-plus-lg"></i> Iklankan Mobil</button>
+        </div>
+
+        <div class="seller-adperf-hero">
+          <div class="seller-adperf-hero-info">
+            <span class="seller-adperf-hero-badge"><i class="bi bi-graph-up-arrow"></i> Estimasi ROI Iklan</span>
+            <strong class="seller-adperf-hero-value" id="adperfRoi">â€”</strong>
+            <p class="seller-adperf-hero-desc" id="adperfHeroDesc">Aktifkan iklan untuk melihat dampaknya.</p>
+          </div>
+          <div class="seller-adperf-hero-stats" id="adperfHeroStats">
+            <!-- Dynamic Hero Mini Stats -->
+          </div>
+        </div>
+
+        <div class="seller-kpi-grid" id="adperfKpiGrid">
+          <!-- Dynamic Ad Performance KPIs -->
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-card-head">
+            <h3 class="seller-card-title"><i class="bi bi-bar-chart"></i> Dampak Iklan: Unit Beriklan vs Organik</h3>
+          </div>
+          <div class="adperf-compare" id="adperfCompare">
+            <!-- Dynamic Comparison -->
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-card-head">
+            <div>
+              <h3 class="seller-card-title"><i class="bi bi-table"></i> Rincian Kinerja Iklan per Unit</h3>
+              <p class="seller-card-sub">Tayangan, klik, lead, dan biaya untuk setiap iklan aktif.</p>
+            </div>
+            <span class="muted" id="adperfTotalCost">Total biaya: â€”</span>
+          </div>
+          <div class="seller-table-scroll">
+            <table class="seller-table">
+              <thead>
+                <tr>
+                  <th>Unit / Paket</th>
+                  <th>Tayangan</th>
+                  <th>Klik</th>
+                  <th>CTR</th>
+                  <th>Lead</th>
+                  <th>Biaya</th>
+                  <th>CPL</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adperfTableBody">
+                <!-- Dynamic Ad Performance Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Permintaan Masuk (Leads) -->
+      <section class="seller-section" id="section-leads">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Permintaan Masuk</h1>
+            <p class="seller-section-sub">Calon pembeli yang tertarik dengan unit Anda.</p>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-leads-grid" id="leadsGrid">
+            <!-- Dynamic Leads -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Statistik Penjualan -->
+      <section class="seller-section" id="section-stats">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Statistik Penjualan</h1>
+            <p class="seller-section-sub">Performa penjualan toko Anda dalam 6 bulan terakhir.</p>
+          </div>
+        </div>
+
+        <div class="seller-kpi-grid" id="statsKpiGrid">
+          <!-- Dynamic Stats KPI -->
+        </div>
+
+        <div class="seller-overview-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-bar-chart-fill"></i> Penjualan per Bulan (Juta)</h3>
+            </div>
+            <div class="seller-bars-chart" id="salesChart">
+              <!-- Dynamic Bar Chart -->
+            </div>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-pie-chart-fill"></i> Status Unit</h3>
+            </div>
+            <div class="seller-status-donut" id="statsStatusDonut">
+              <!-- Dynamic Donut -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Statistik Kunjungan -->
+      <section class="seller-section" id="section-traffic">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Statistik Kunjungan</h1>
+            <p class="seller-section-sub">Pantau berapa banyak pengunjung melihat & mengklik produk Anda, serta kunjungan ke toko.</p>
+          </div>
+        </div>
+
+        <div class="seller-kpi-grid" id="trafficKpiGrid">
+          <!-- Dynamic Traffic KPI -->
+        </div>
+
+        <div class="seller-overview-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-door-open-fill"></i> Kunjungan Toko (14 Hari)</h3>
+              <span class="muted">Total kunjungan profil toko</span>
+            </div>
+            <div class="traffic-vbars" id="storeVisitsChart">
+              <!-- Dynamic Store Visits Chart -->
+            </div>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-bar-chart-steps"></i> Produk Terpopuler</h3>
+            </div>
+            <ul class="traffic-rank" id="topProductsList">
+              <!-- Dynamic Top Products -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-card-head">
+            <div>
+              <h3 class="seller-card-title"><i class="bi bi-table"></i> Rincian View & Klik per Produk</h3>
+            </div>
+          </div>
+          <div class="seller-table-scroll">
+            <table class="seller-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>View</th>
+                  <th>Klik Detail / WA</th>
+                  <th>CTR</th>
+                  <th>Share View</th>
+                </tr>
+              </thead>
+              <tbody id="productTrafficBody">
+                <!-- Dynamic Product Traffic Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Profil Toko (Settings Profile) -->
+      <section class="seller-section" id="section-profile">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Profil Toko</h1>
+            <p class="seller-section-sub">Kelola identitas & informasi kontak toko yang tampil di profil dealer publik.</p>
+          </div>
+        </div>
+
+        <div class="seller-settings-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-pencil-square"></i> Data Profil</h3>
+            </div>
+            <form id="profileForm" class="seller-form">
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfNama">Nama Toko <span>*</span></label>
+                  <input type="text" id="sfNama" value="Kcunk Motor" required>
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfTagline">Tagline</label>
+                  <input type="text" id="sfTagline" placeholder="cth: Dealer Mobil Bekas Terpercaya Kediri">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfKota">Lokasi Kota</label>
+                  <input type="text" id="sfKota" value="Kediri, Jawa Timur">
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfAlamat">Alamat Lengkap</label>
+                  <input type="text" id="sfAlamat" value="Jl. Raya Kediri - Blitar No. 88, Gurah, Kediri">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfWA">Nomor WhatsApp</label>
+                  <input type="text" id="sfWA" value="0812-3456-7890">
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfTelp">No. Telepon Toko</label>
+                  <input type="text" id="sfTelp" value="0354-123456">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfEmail">Email Toko</label>
+                  <input type="email" id="sfEmail" value="admin@kcunkmotor.id">
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfJam">Jam Operasional</label>
+                  <input type="text" id="sfJam" value="Senin - Sabtu: 08:00 - 17:00 WIB">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfStatus">Status Verifikasi</label>
+                  <select id="sfStatus">
+                    <option value="verified" selected>Dealer Terverifikasi</option>
+                    <option value="mitra">Mitra Dealer</option>
+                  </select>
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfLogo">URL Logo Toko (opsional)</label>
+                  <input type="text" id="sfLogo" placeholder="https://...logo.png">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfIg">Instagram</label>
+                  <input type="text" id="sfIg" placeholder="@kcunkmotor">
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfFb">Facebook</label>
+                  <input type="text" id="sfFb" placeholder="Kcunk Motor Official">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field full">
+                  <label for="sfDeskripsi">Deskripsi Toko</label>
+                  <textarea id="sfDeskripsi" rows="3">Kcunk Motor Kediri merupakan dealer jual beli mobil bekas terkemuka di Jawa Timur dengan jaminan inspeksi 175 titik, garansi bebas tabrak & bebas banjir, serta pilihan skema kredit DP rendah.</textarea>
+                </div>
+              </div>
+              <div class="seller-form-actions">
+                <button type="submit" class="seller-btn-primary"><i class="bi bi-check-lg"></i> Simpan Profil</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-eye"></i> Pratinjau Kartu Profil</h3>
+            </div>
+            <div class="seller-profile-preview" id="profilePreview">
+              <!-- Dynamic Profile Preview -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Banner Toko -->
+      <section class="seller-section" id="section-banner">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Banner Toko</h1>
+            <p class="seller-section-sub">Atur gambar banner, pesan & tombol ajakan yang tampil di halaman toko publik Anda.</p>
+          </div>
+        </div>
+
+        <div class="seller-settings-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-image"></i> Pengaturan Banner</h3>
+            </div>
+            <form id="bannerForm" class="seller-form">
+              <div class="seller-banner-toggle-row">
+                <div class="seller-banner-toggle-text">
+                  <strong>Tampilkan Banner Kustom</strong>
+                  <span class="muted">Nonaktif untuk memakai banner bawaan dealer.</span>
+                </div>
+                <label class="seller-switch">
+                  <input type="checkbox" id="sfBannerEnabled">
+                  <span class="seller-switch-slider"></span>
+                </label>
+              </div>
+
+              <div class="seller-form-field">
+                <label>Pilih Gambar Banner</label>
+                <div class="seller-banner-options" id="bannerOptions">
+                  <!-- Dynamic Banner Thumbnails -->
+                </div>
+              </div>
+
+              <div class="seller-form-field">
+                <label>Atau Unggah Gambar dari Perangkat</label>
+                <div class="seller-file-upload" id="sellerUploadArea">
+                  <input type="file" id="sfBannerUpload" accept="image/jpeg,image/png,image/webp" hidden>
+                  <span class="seller-file-upload-icon"><i class="bi bi-cloud-arrow-up"></i></span>
+                  <span class="seller-file-upload-text">
+                    <strong>Pilih file gambar banner</strong>
+                    <span class="muted">JPG, PNG atau WEBP â€” maks. 5 MB</span>
+                  </span>
+                  <span class="seller-file-upload-btn"><i class="bi bi-folder2-open"></i> Pilih File</span>
+                </div>
+                <span class="seller-file-upload-name" id="sfUploadName"></span>
+              </div>
+
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfBannerTitle">Judul Banner (Headline)</label>
+                  <input type="text" id="sfBannerTitle" placeholder="cth: Promo Akhir Tahun Diskup 20%">
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfBannerSub">Tagline Pendukung</label>
+                  <input type="text" id="sfBannerSub" placeholder="cth: Berlaku untuk semua unit s/d akhir minggu">
+                </div>
+              </div>
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="sfBannerCta">Teks Tombol CTA</label>
+                  <input type="text" id="sfBannerCta" placeholder="cth: Hubungi Kami" value="Lihat Unit">
+                </div>
+                <div class="seller-form-field">
+                  <label for="sfBannerLink">Tujuan Tombol</label>
+                  <select id="sfBannerLink">
+                    <option value="dealer-detail.html?dealer=kcunk-motor">Halaman Toko Saya</option>
+                    <option value="search.html">Halaman Pencarian</option>
+                    <option value="index.html">Beranda</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="seller-form-actions">
+                <button type="submit" class="seller-btn-primary"><i class="bi bi-check-lg"></i> Simpan Banner</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-eye"></i> Pratinjau Banner Toko</h3>
+            </div>
+            <div class="seller-banner-preview" id="bannerPreview">
+              <!-- Dynamic Banner Preview -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Bantuan & FAQ -->
+      <section class="seller-section" id="section-help">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Bantuan & FAQ Penjual</h1>
+            <p class="seller-section-sub">Jawaban singkat untuk pertanyaan umum para dealer mitra.</p>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="faq-accordion">
+            <div class="faq-item active">
+              <div class="faq-question">
+                <span>Bagaimana cara menambahkan unit mobil baru?</span>
+                <i class="bi bi-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Buka menu <strong>Tambah Unit</strong>, lengkapi data unit, lalu simpan. Listing Anda akan langsung tampil di katalog mobil terkait.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Bagaimana cara dilihat pembeli / calon pembeli menghubungi saya?</span>
+                <i class="bi bi-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Setiap unit menampilkan tombol WhatsApp langsung ke nomor toko Anda. Pantau juga menu <strong>Permintaan Masuk</strong> untuk lead dari calon pembeli.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Apa yang dimaksud status "Menunggu Verifikasi"?</span>
+                <i class="bi bi-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Unit baru yang Anda tambahkan akan diperiksa admin Garazi (dokumen & kondisi). Setelah lulus, status berubah menjadi <strong>Aktif</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="copyright">Â© 2026 Garazi Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Terms</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Legal notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/seller-dashboard.js"></script>
+</body>
+
+</html>

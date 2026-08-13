@@ -1,0 +1,538 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pemilik | Garazi</title>
+  <meta name="description"
+    content="Dashboard manajemen platform Garazi: analitik tipe mobil, unit listing dealer, dealer mitra, dan performa inventori kendaraan.">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="seller-dashboard-body dashboard-page-body">
+
+  <!-- Header / Navigation Bar -->
+  <header class="navbar-header scrolled" id="navbar">
+    <div class="container navbar-container">
+      <div class="nav-left-group">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Buka Menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <a href="/" class="logo">
+          <img src="assets/Logo/Text hitam.png" alt="Garazi Logo" class="logo-img">
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/" class="icon-btn" aria-label="Lihat Situs">
+          <i class="bi bi-globe2"></i>
+        </a>
+        <a href="search.html" class="icon-btn" aria-label="Pencarian">
+          <i class="bi bi-search"></i>
+        </a>
+        <span class="seller-nav-chip"><i class="bi bi-shield-fill-check"></i> Dashboard Pemilik</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Owner Dashboard Shell -->
+  <div class="seller-shell">
+
+    <!-- Left Sidebar Panel -->
+    <aside class="seller-sidebar" id="sellerSidebar">
+      <div class="seller-sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- Owner Profile Card -->
+      <div class="seller-profile-card">
+        <div class="seller-avatar">
+          <i class="bi bi-shield-fill-check"></i>
+        </div>
+        <div class="seller-profile-info">
+          <strong class="seller-store-name">Admin Garazi</strong>
+          <span class="seller-store-badge"><i class="bi bi-patch-check-fill"></i> Pemilik Platform</span>
+          <span class="seller-store-loc"><i class="bi bi-globe2"></i> Garazi Marketplace</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu Navigation -->
+      <nav class="seller-menu" id="sellerMenu">
+        <span class="seller-menu-label">Menu Utama</span>
+        <button type="button" class="seller-menu-item active" data-section="overview">
+          <i class="bi bi-speedometer2"></i> Ringkasan
+        </button>
+        <button type="button" class="seller-menu-item" data-section="models">
+          <i class="bi bi-grid-1x2-fill"></i> Tipe Mobil
+          <span class="seller-menu-badge" id="menuModelBadge">0</span>
+        </button>
+        <button type="button" class="seller-menu-item" data-section="units">
+          <i class="bi bi-list-check"></i> Unit Listing
+          <span class="seller-menu-badge" id="menuUnitBadge">0</span>
+        </button>
+
+        <span class="seller-menu-label">Analitik</span>
+        <button type="button" class="seller-menu-item" data-section="visitors">
+          <i class="bi bi-bar-chart-steps"></i> Performa Pengunjung
+        </button>
+        <button type="button" class="seller-menu-item" data-section="adperf">
+          <i class="bi bi-megaphone-fill"></i> Performa Iklan Dealer
+        </button>
+
+        <span class="seller-menu-label">Konten</span>
+        <button type="button" class="seller-menu-item" data-section="articles">
+          <i class="bi bi-newspaper"></i> Artikel & Berita
+          <span class="seller-menu-badge" id="menuArticleBadge">0</span>
+        </button>
+
+        <span class="seller-menu-label">Lainnya</span>
+        <button type="button" class="seller-menu-item" data-section="help">
+          <i class="bi bi-question-circle"></i> Bantuan & FAQ
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer / Logout -->
+      <div class="seller-sidebar-footer">
+        <a href="/" class="seller-logout-btn" id="adminLogoutBtn">
+          <i class="bi bi-box-arrow-left"></i> Keluar & Kembali ke Situs
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="seller-content">
+
+      <!-- Section: Ringkasan (Overview) -->
+      <section class="seller-section active" id="section-overview">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Ringkasan Platform Garazi</h1>
+            <p class="seller-section-sub">Pantau performa tipe mobil, unit listing dealer mitra, dan nilai inventori
+              platform Anda secara real-time.</p>
+          </div>
+          <div class="dash-hero-actions">
+            <button type="button" class="seller-btn-secondary" id="refreshBtn">
+              <i class="bi bi-arrow-clockwise"></i> Perbarui Data
+            </button>
+            <a href="search.html" class="seller-btn-primary">
+              <i class="bi bi-box-arrow-up-right"></i> Lihat Situs
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <div class="dash-kpi-grid" id="kpiGrid">
+          <!-- Dynamic KPI Cards -->
+        </div>
+
+        <!-- Charts & Leaderboard Grid -->
+        <div class="dash-analytics-grid">
+
+          <!-- Donut Chart: Distribusi Tipe Bodi -->
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3 class="dash-card-title"><i class="bi bi-pie-chart-fill"></i> Distribusi Tipe Bodi</h3>
+                <p class="dash-card-sub">Sebaran unit berdasarkan kategori bodi kendaraan.</p>
+              </div>
+            </div>
+            <div class="dash-donut-wrap">
+              <div class="dash-donut">
+                <svg viewBox="0 0 180 180" class="donut-ring" id="donutSvg">
+                  <circle r="70" cx="90" cy="90" fill="none" stroke="#eef2f6" stroke-width="26"></circle>
+                </svg>
+                <div class="dash-donut-center">
+                  <strong id="donutTotal">0</strong>
+                  <span>Total Unit</span>
+                </div>
+              </div>
+              <ul class="dash-legend" id="bodyTypeLegend">
+                <!-- Dynamic Legend Items -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bar Chart: Unit per Merek -->
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3 class="dash-card-title"><i class="bi bi-graph-up-arrow"></i> Unit per Merek</h3>
+                <p class="dash-card-sub">Jumlah unit listing yang beredar per merek kendaraan.</p>
+              </div>
+            </div>
+            <div class="dash-hbars" id="brandBars">
+              <!-- Dynamic Horizontal Bars -->
+            </div>
+          </div>
+
+          <!-- Top Dealer Leaderboard -->
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3 class="dash-card-title"><i class="bi bi-trophy-fill"></i> Top Dealer Mitra</h3>
+                <p class="dash-card-sub">Dealer dengan jumlah unit listing terbanyak.</p>
+              </div>
+            </div>
+            <ol class="dash-leaderboard" id="dealerRank">
+              <!-- Dynamic Leaderboard Items -->
+            </ol>
+          </div>
+
+          <!-- Vertical Bars: Unit per Tipe Bodi -->
+          <div class="dash-card">
+            <div class="dash-card-head">
+              <div>
+                <h3 class="dash-card-title"><i class="bi bi-bar-chart-fill"></i> Unit per Tipe Bodi</h3>
+                <p class="dash-card-sub">Perbandingan jumlah listing tiap kategori bodi.</p>
+              </div>
+            </div>
+            <div class="dash-vbars" id="bodyTypeBars">
+              <!-- Dynamic Vertical Bars -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section: Tipe Mobil (Models Management) -->
+      <section class="seller-section" id="section-models">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Manajemen Tipe Mobil</h1>
+            <p class="seller-section-sub">Rekapitulasi seluruh tipe mobil yang terdaftar di platform.</p>
+          </div>
+          <button type="button" class="seller-btn-primary" id="addModelBtn">
+            <i class="bi bi-plus-lg"></i> Tambah Tipe Mobil
+          </button>
+        </div>
+
+        <div class="dash-card dash-table-card">
+          <div class="dash-table-scroll">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Merek</th>
+                  <th>Tipe Bodi</th>
+                  <th>Unit Listing</th>
+                  <th>Harga Mulai</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="modelsTableBody">
+                <!-- Dynamic Model Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Unit Listing (Units) -->
+      <section class="seller-section" id="section-units">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Daftar Unit Listing Dealer</h1>
+            <p class="seller-section-sub">Seluruh penawaran unit kendaraan dari dealer mitra terverifikasi.</p>
+          </div>
+          <button type="button" class="seller-btn-secondary" id="exportBtn">
+            <i class="bi bi-download"></i> Export CSV
+          </button>
+        </div>
+
+        <div class="dash-card dash-table-card">
+          <div class="dash-table-scroll">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Mobil</th>
+                  <th>Dealer</th>
+                  <th>Tahun</th>
+                  <th>Kilometer</th>
+                  <th>Kondisi</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="unitsTableBody">
+                <!-- Dynamic Unit Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Performa Pengunjung (Visitor Analytics) -->
+      <section class="seller-section" id="section-visitors">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Performa Pengunjung</h1>
+            <p class="seller-section-sub">Pantau view & klik unit listing, kunjungan platform, serta produk terpopuler
+              di seluruh katalog Garazi.</p>
+          </div>
+        </div>
+
+        <div class="seller-kpi-grid" id="trafficKpiGrid">
+          <!-- Dynamic Traffic KPI -->
+        </div>
+
+        <div class="seller-overview-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-door-open-fill"></i> Kunjungan Platform (14 Hari)</h3>
+              <span class="muted">Total kunjungan pengunjung</span>
+            </div>
+            <div class="traffic-vbars" id="platformVisitsChart">
+              <!-- Dynamic Bars -->
+            </div>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-star-fill"></i> Produk Terpopuler</h3>
+            </div>
+            <ul class="traffic-rank" id="topProductsList">
+              <!-- Dynamic Top Products -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-card-head">
+            <div>
+              <h3 class="seller-card-title"><i class="bi bi-table"></i> Rincian View & Klik per Unit</h3>
+            </div>
+          </div>
+          <div class="seller-table-scroll">
+            <table class="seller-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>View</th>
+                  <th>Klik Detail / WA</th>
+                  <th>CTR</th>
+                  <th>Share View</th>
+                </tr>
+              </thead>
+              <tbody id="productTrafficBody">
+                <!-- Dynamic Product Traffic Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Performa Iklan Dealer (Ad Performance by Dealer) -->
+      <section class="seller-section" id="section-adperf">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Performa Iklan Dealer</h1>
+            <p class="seller-section-sub">Ukur tayangan, klik, leads, dan biaya iklan yang dihasilkan setiap dealer
+              mitra di platform.</p>
+          </div>
+        </div>
+
+        <div class="seller-adperf-hero">
+          <div class="seller-adperf-hero-info">
+            <span class="seller-adperf-hero-badge"><i class="bi bi-graph-up-arrow"></i> Estimasi ROI Iklan Platform</span>
+            <strong class="seller-adperf-hero-value" id="adperfRoi">â€”</strong>
+            <p class="seller-adperf-hero-desc" id="adperfHeroDesc"></p>
+          </div>
+          <div class="seller-adperf-hero-stats" id="adperfHeroStats">
+            <!-- Dynamic Hero Mini Stats -->
+          </div>
+        </div>
+
+        <div class="seller-kpi-grid" id="adperfKpiGrid">
+          <!-- Dynamic Ad Performance KPIs -->
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-card-head">
+            <div>
+              <h3 class="seller-card-title"><i class="bi bi-shop-window"></i> Rincian Kinerja Iklan per Dealer</h3>
+              <p class="seller-card-sub">Tayangan, klik, lead, dan biaya iklan untuk setiap dealer mitra.</p>
+            </div>
+            <span class="muted" id="adperfTotalCost">Total biaya: â€”</span>
+          </div>
+          <div class="seller-table-scroll">
+            <table class="seller-table wide-table">
+              <thead>
+                <tr>
+                  <th>Dealer</th>
+                  <th>Unit Beriklan</th>
+                  <th>Tayangan</th>
+                  <th>Klik</th>
+                  <th>CTR</th>
+                  <th>Lead</th>
+                  <th>Biaya</th>
+                  <th>CPL</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adperfTableBody">
+                <!-- Dynamic Dealer Ad Performance Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Artikel & Berita (Article Management) -->
+      <section class="seller-section" id="section-articles">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Artikel & Berita</h1>
+            <p class="seller-section-sub">Buat dan kelola artikel berita, review, dan tips untuk halaman publik
+              Garazi.</p>
+          </div>
+        </div>
+
+        <div class="seller-settings-grid">
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-pencil-square"></i> Buat Artikel Baru</h3>
+            </div>
+            <form id="articleForm" class="seller-form">
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="fArticleTitle">Judul Artikel <span>*</span></label>
+                  <input type="text" id="fArticleTitle" placeholder="cth: 5 Mobil Bekas Paling Laris di 2026" required>
+                </div>
+                <div class="seller-form-field">
+                  <label for="fArticleCategory">Kategori</label>
+                  <select id="fArticleCategory">
+                    <option>Berita Industri</option>
+                    <option>Review Mobil</option>
+                    <option>Tips & Panduan</option>
+                    <option>Promo Dealer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="seller-form-row">
+                <div class="seller-form-field">
+                  <label for="fArticleAuthor">Penulis</label>
+                  <input type="text" id="fArticleAuthor" placeholder="cth: Tim Garazi">
+                </div>
+                <div class="seller-form-field">
+                  <label for="fArticleStatus">Status Publikasi</label>
+                  <select id="fArticleStatus">
+                    <option value="published" selected>Publikasikan Sekarang</option>
+                    <option value="draft">Simpan sebagai Draf</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="seller-form-field">
+                <label for="fArticleCover">URL Gambar Cover (opsional)</label>
+                <input type="text" id="fArticleCover" placeholder="https://...gambar.jpg">
+              </div>
+
+              <div class="seller-form-field">
+                <label for="fArticleExcerpt">Ringkasan Singkat</label>
+                <textarea id="fArticleExcerpt" rows="2"
+                  placeholder="Tulis ringkasan yang tampil di kartu artikel."></textarea>
+              </div>
+
+              <div class="seller-form-field">
+                <label for="fArticleContent">Konten Artikel</label>
+                <textarea id="fArticleContent" rows="8"
+                  placeholder="Tulis isi artikel lengkap di sini..."></textarea>
+              </div>
+
+              <div class="seller-form-actions">
+                <button type="submit" class="seller-btn-primary"><i class="bi bi-check-lg"></i> Simpan Artikel</button>
+                <button type="reset" class="seller-btn-ghost">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="seller-card">
+            <div class="seller-card-head">
+              <h3 class="seller-card-title"><i class="bi bi-newspaper"></i> Artikel Terbit</h3>
+              <span class="muted" id="articleCount">0 artikel</span>
+            </div>
+            <div id="articleList">
+              <!-- Dynamic Article List -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Bantuan & FAQ -->
+      <section class="seller-section" id="section-help">
+        <div class="seller-section-head">
+          <div>
+            <h1 class="seller-section-title">Bantuan & FAQ Pemilik</h1>
+            <p class="seller-section-sub">Jawaban singkat seputar pengelolaan platform Garazi.</p>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="faq-accordion">
+            <div class="faq-item active">
+              <div class="faq-question">
+                <span>Bagaimana cara menambahkan tipe mobil baru ke katalog?</span>
+                <i class="bi bi-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Gunakan tombol <strong>Tambah Tipe Mobil</strong> pada menu <strong>Tipe Mobil</strong>. Model yang
+                  ditambahkan akan langsung tampil di katalog pembeli beserta data listing dari dealer mitra.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Dari mana data statistik dashboard ini dihitung?</span>
+                <i class="bi bi-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Seluruh kartu KPI, grafik donut, batang, hingga peringkat dealer dihitung secara dinamis dari
+                  seluruh unit listing aktif pada halaman <strong>Unit Listing</strong>. Gunakan tombol
+                  <strong>Perbarui Data</strong> untuk menyegarkan.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Apa fungsi tombol Export CSV?</span>
+                <i class="bi bi-chevron-down faq-icon"></i>
+              </div>
+              <div class="faq-answer">
+                <p>Tombol ini mengunduh seluruh data unit listing beserta dealer, lokasi, tahun, kilometer, kondisi,
+                  dan harga kedalam file CSV yang dapat dibuka di aplikasi spreadsheet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="copyright">Â© 2026 Garazi Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Terms</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Legal notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

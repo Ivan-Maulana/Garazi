@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Dashboard | Garazi</title>
+  <meta name="description"
+    content="Masuk ke dashboard Garazi: dashboard pemilik platform atau dashboard penjual untuk dealer mitra.">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="login-page-body">
+
+  <!-- Header / Navigation Bar -->
+  <header class="navbar-header scrolled" id="navbar">
+    <div class="container navbar-container">
+      <!-- Brand Logo -->
+      <div class="nav-left-group">
+        <a href="/" class="logo">
+          <img src="assets/Logo/Text hitam.png" alt="Garazi Logo" class="logo-img">
+        </a>
+      </div>
+
+      <!-- Right Action Items -->
+      <div class="nav-actions">
+        <a href="search.html" class="icon-btn cart-btn" aria-label="Lihat Katalog Mobil">
+          <i class="bi bi-grid-3x3-gap-fill"></i>
+        </a>
+
+        <a href="login.html" class="icon-btn profile-btn" id="profileBtn" aria-label="Login Penjual">
+          <i class="bi bi-person-fill"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Navbar Navigation Bar -->
+    <div class="nav-brand-bar">
+      <div class="container">
+        <div class="brand-bar-track">
+          <a href="kredit.html" class="brand-item">Kredit</a>
+          <a href="asuransi.html" class="brand-item">Asuransi</a>
+          <a href="jual-mobil.html" class="brand-item">Jual Mobil</a>
+          <a href="komparasi.html" class="brand-item">Komparasi</a>
+          <a href="coming-soon.html" class="brand-item brand-item-launch">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Page Section -->
+  <section class="login-page-section">
+    <div class="container">
+      <div class="login-breadcrumb">
+        <a href="/"><i class="bi bi-house-door-fill me-1"></i> Beranda</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Login</span>
+      </div>
+
+      <div class="login-page-grid">
+
+        <!-- Left: Login Card -->
+        <div class="login-card">
+          <div class="login-card-head">
+            <h1 class="login-title" id="loginRoleTitle">Login Dashboard Penjual</h1>
+            <p class="login-sub" id="loginRoleSub">Masuk sebagai dealer mitra untuk kelola unit, permintaan pembeli, dan
+              statistik toko Anda.</p>
+          </div>
+
+          <!-- Role Switcher -->
+          <div class="login-role-switch" role="tablist" aria-label="Pilih tipe akun">
+            <button type="button" class="login-role-btn active" data-role="seller" aria-selected="true">
+              <i class="bi bi-shop"></i> Penjual / Dealer
+            </button>
+            <button type="button" class="login-role-btn" data-role="owner" aria-selected="false">
+              <i class="bi bi-shield-fill-check"></i> Pemilik Platform
+            </button>
+          </div>
+
+          <form id="loginForm" class="login-form" autocomplete="off">
+            <div class="login-field">
+              <label for="loginEmail" id="loginEmailLabel">Email Toko</label>
+              <input type="email" id="loginEmail" placeholder="nama@tokomobil.com" required>
+            </div>
+            <div class="login-field">
+              <label for="loginPassword">Password</label>
+              <div class="login-password-wrap">
+                <input type="password" id="loginPassword" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+                <button type="button" class="login-password-toggle" id="togglePassword" aria-label="Tampilkan password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="login-field-options">
+              <label class="login-remember">
+                <input type="checkbox" id="loginRemember" checked> Ingat saya
+              </label>
+              <a href="#" class="login-forgot">Lupa password?</a>
+            </div>
+            <button type="submit" class="login-btn">
+              Masuk ke Dashboard <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="login-divider"><span>atau</span></div>
+
+          <button type="button" class="login-btn instant-login-btn" id="instantLoginBtn">
+            <i class="bi bi-lightning-charge-fill"></i> Instant Login (Demo)
+          </button>
+
+          <div class="login-demo">
+            <i class="bi bi-info-circle"></i> Demo: isi email & password apa saja, lalu klik "Masuk".
+          </div>
+
+          <p class="login-back-home">
+            <a href="/"><i class="bi bi-arrow-left"></i> Kembali ke Beranda</a>
+          </p>
+        </div>
+
+        </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer Section -->
+  <footer class="footer-section" id="contact">
+    <div class="container">
+      <div class="footer-main">
+        <!-- Brand & Newsletter -->
+        <div class="footer-brand-col">
+          <a href="/" class="logo footer-logo">
+            <img src="assets/Logo/Text hitam.png" alt="Garazi Logo" class="logo-img">
+          </a>
+          <p class="newsletter-label">Subscribe to the newsletter</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Email..." required>
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Links Column 1 -->
+        <div class="footer-col">
+          <h4>Dealer Mitra</h4>
+          <ul>
+            <li><a href="#">Kcunk Motor</a></li>
+            <li><a href="#">Mobil88</a></li>
+            <li><a href="#">Auto2000</a></li>
+            <li><a href="#">Garasi Bekas Tulungagung</a></li>
+            <li><a href="#">Garis Depan Mobil</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Column 2 -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">Mobil Bekas</a></li>
+            <li><a href="#">Mobil Baru</a></li>
+            <li><a href="#">Mobil Keluarga MPV</a></li>
+            <li><a href="#">SUV Tangguh</a></li>
+            <li><a href="#">Mobil Listrik EV</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Column 3 -->
+        <div class="footer-col">
+          <h4>Lokasi Dealer</h4>
+          <ul>
+            <li><a href="#">Kediri</a></li>
+            <li><a href="#">Surabaya</a></li>
+            <li><a href="#">Jakarta</a></li>
+            <li><a href="#">Bandung</a></li>
+            <li><a href="#">Malang</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <p class="copyright">Â© 2026 Garazi Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Terms</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Legal notice</a>
+        </div>
+        <div class="social-links">
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

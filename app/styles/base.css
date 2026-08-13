@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Garazi Luxury Car E-Commerce - Base Reset & Global Styles
+   ========================================================================== */
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background-color: #ffffff;
+  line-height: 1.5;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #ffffff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Global Section Solid White Background Rule
+   ========================================================================== */
+section,
+.section,
+.discovery-panel-section,
+.brand-marquee-section,
+.category-section,
+.trend-section,
+.features-section,
+.promo-section,
+.faq-section,
+.footer-section,
+.recommended-section,
+.detail-main-wrapper {
+  background-color: #ffffff !important;
+}
